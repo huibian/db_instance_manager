@@ -17,6 +17,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "django-types>=0.25.0",
     "ruff>=0.17.7",
 ]
 
@@ -29,3 +30,13 @@ exclude = ["migrations", ".venv"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "W"]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "basic" # 可选: "off", "basic", "standard", "strict"
+exclude = [
+    "**/__pycache__",
+    "**/migrations",
+    ".venv",
+]
