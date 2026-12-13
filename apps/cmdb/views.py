@@ -42,7 +42,7 @@ class DepartmentViewSet(ProtectedDestroyMixin, viewsets.ModelViewSet):
 
 
 class ClusterViewSet(ProtectedDestroyMixin, viewsets.ModelViewSet):
-    queryset = Cluster.objects.all()
+    queryset = Cluster.objects.select_related("department").all()
     serializer_class = ClusterSerializer
     filterset_fields = ["department", "env", "region"]
     search_fields = ["name", "code"]

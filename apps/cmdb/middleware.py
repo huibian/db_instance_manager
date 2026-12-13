@@ -23,7 +23,7 @@ class RequestTimingMiddleware:
             response = self.get_response(request)
             status_code = response.status_code
             duration_ms = round((time.perf_counter() - start) * 1000, 2)
-            response["X-request-Durations-Ms"] = f"{duration_ms:.2f}"
+            response["X-Request-Duration-Ms"] = f"{duration_ms:.2f}"
             return response
 
         finally:

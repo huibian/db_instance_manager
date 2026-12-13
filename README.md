@@ -19,13 +19,24 @@
 
 
 
-## 实现
-### 后台
-username: admin  
-password: admin123
+## 环境
 
-### 
-生成标准 32 字节 Fernet 密钥，把输出复制粘贴到 .env 的 CREDENTIAL_ENCRYPTION_KEY= 后面
 ```bash
+cp .env.example .env
+
 uv run python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+
+docker compose up -d
+
+uv sync
+```
+
+## 启动
+
+```bash
+make run 
+
+make worker
+
+make beat
 ```

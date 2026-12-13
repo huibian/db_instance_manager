@@ -89,7 +89,7 @@ class DatabaseInstanceSerializer(serializers.ModelSerializer):
         department = attrs.get("department") or (
             self.instance.department if self.instance else None
         )
-        cluster = attrs.get("cluster") or (self.instance.cluster if self.cluster else None)
+        cluster = attrs.get("cluster") or (self.instance.cluster if self.instance else None)
 
         if department and cluster and cluster.department_id != department.id:
             raise serializers.ValidationError({"cluster": "所选集群不属于该部门"})

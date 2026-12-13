@@ -25,11 +25,7 @@ def get_redis_client() -> redis.Redis:
 
 @contextmanager
 def redis_task_lock(lock_name: str, timeout: int = 300):
-    """
-    Params:
-    :fail_open: Redis不可用时策略
-
-    """
+    """并发锁"""
     client = get_redis_client()
     lock = client.lock(name=lock_name, timeout=timeout, blocking=False)
     acquired = bool(lock.acquire(blocking=False))  # raise RedisError
@@ -43,7 +39,7 @@ def redis_task_lock(lock_name: str, timeout: int = 300):
         try:
             lock.release()
         except RedisError as exc:
-            logging.warning("释放锁失败 lock %s: %s", lock_name, exc)
+            logger.warning("释放锁失败 lock %s: %s", lock_name, exc)
 
 
 class RotatePasswordsSummary(TypedDict):
@@ -64,7 +60,7 @@ def rotate_all_instance_passwords() -> RotatePasswordsSummary:
 
     with redis_task_lock("lock:cmdb:rotate_all_instance_passwords", timeout=600) as acquired:
         if not acquired:
-            logging.info("密码轮换任务已经在执行中...")
+            logger.info("密码轮换任务已经在执行中...")
             return RotatePasswordsSummary(total=0, success=0, failed=0, skipped=True)
         total = 0
         success = 0
@@ -77,7 +73,7 @@ def rotate_all_instance_passwords() -> RotatePasswordsSummary:
                 success += 1
             except Exception as exc:
                 failed += 1
-                logging.exception("密码轮换失败 ID=%s", instance.id)
+                logger.exception("密码轮换失败 ID=%s", instance.id)
                 PasswordRotationLog.objects.create(
                     instance=instance,
                     password_encrypted="",
@@ -87,7 +83,7 @@ def rotate_all_instance_passwords() -> RotatePasswordsSummary:
         summary: RotatePasswordsSummary = RotatePasswordsSummary(
             total=total, success=success, failed=failed, skipped=False
         )
-        logging.info("完成密码轮换任务：%s", summary)
+        logger.info("完成密码轮换任务：%s", summary)
         return summary
 
 

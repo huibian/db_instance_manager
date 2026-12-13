@@ -8,7 +8,7 @@ class TCPProbeResult:
     host: str
     port: int
     reachable: bool
-    latencey_ms: float | None
+    latency_ms: float | None
     error: str = ""
 
     def to_dict(self):
@@ -26,16 +26,16 @@ def probe_tcp_port(
     try:
         with socket.create_connection((host, port), timeout=timeout):
             latency_ms = round((time.perf_counter() - start) * 1000, 2)
-            return TCPProbeResult(host=host, port=port, reachable=True, latencey_ms=latency_ms)
+            return TCPProbeResult(host=host, port=port, reachable=True, latency_ms=latency_ms)
     except socket.timeout:
         return TCPProbeResult(
-            host=host, port=port, reachable=False, latencey_ms=None, error=f"链接超时：{timeout}s"
+            host=host, port=port, reachable=False, latency_ms=None, error=f"链接超时：{timeout}s"
         )
     except socket.gaierror as exc:
         return TCPProbeResult(
-            host=host, port=port, reachable=False, latencey_ms=None, error=f"DNS 解释失败: {exc}"
+            host=host, port=port, reachable=False, latency_ms=None, error=f"DNS 解释失败: {exc}"
         )
     except OSError as exc:
         return TCPProbeResult(
-            host=host, port=port, reachable=False, latencey_ms=None, error=str(exc)
+            host=host, port=port, reachable=False, latency_ms=None, error=str(exc)
         )

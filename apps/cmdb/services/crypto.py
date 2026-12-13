@@ -18,7 +18,7 @@ def _get_fernet() -> Fernet:
     if raw_key:
         return Fernet(raw_key.encode("utf-8"))
 
-    logging.warning("CREDENTIAL_ENCRYPTION_KEY is not set; Do NOT use this fallback in production.")
+    logger.warning("CREDENTIAL_ENCRYPTION_KEY is not set; Do NOT use this fallback in production.")
 
     digest = hashlib.sha256(settings.SECRET_KEY.encode("utf-8")).digest()
 
