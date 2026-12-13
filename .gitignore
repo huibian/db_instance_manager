@@ -12,3 +12,5 @@ wheels/
 
 *.db
 *.sql
+.ruff_cache
+.vscode/
