@@ -1,5 +1,5 @@
 # Create your models here.
-from django.core.validators import MaxLengthValidator, MinValueValidator
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
 
@@ -78,7 +78,7 @@ class DatabaseInstance(TimeStampeModel):
     name = models.CharField(max_length=128, verbose_name="实例名称")
     host = models.CharField(max_length=255, verbose_name="主机名称")
     port = models.PositiveIntegerField(
-        default=3306, validators=[MinValueValidator(1), MaxLengthValidator(65535)]
+        default=3306, validators=[MinValueValidator(1), MaxValueValidator(65535)]
     )
     db_type = models.CharField(
         max_length=32, choices=DBType.choices, default=DBType.MYSQL, verbose_name="数据库类型"

@@ -29,8 +29,8 @@ load_dotenv(BASE_DIR / ".env")
 SECRET_KEY = os.getenv(
     "DJANGO_SECRET_KEY", "django-insecure-kw%m7vdx_4retqdb%jcy-1%+nkundv@y40z9@5$y8myf_d64^1"
 )
+CREDENTIAL_ENCRYPTION_KEY = os.getenv("CREDENTIAL_ENCRYPTION_KEY", "")
 
-# SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv("DJANGP_DEBUF", "True").lower() in ("true", "1", "yes")
 
 ALLOWED_HOSTS = [

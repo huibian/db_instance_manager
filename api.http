@@ -1,0 +1,68 @@
+@baseUrl = http://localhost:8001/api/v1
+@contentType = application/json
+
+
+### 1. 创建部门
+# @name createDepartment
+POST {{baseUrl}}/departments/
+Content-Type: {{contentType}}
+
+{
+    "name":"IEG游戏运维部",
+    "code":"ieg-ops",
+    "owner":"张三"
+}
+
+###
+
+### 2. 创建集群（引用 1 部门 ID。
+# @name createCluster
+@deptId = {{createDepartment.response.body.id}}
+
+POST {{baseUrl}}/clusters/
+Content-Type: {{contentType}}
+
+{
+  "name": "深圳核心MySQL集群",
+  "code": "sz-mysql-01",
+  "department": {{deptId}},
+  "env": "prod",
+  "region": "ap-guangzhou"
+}
+
+###
+
+### 3. 创建数据库实例 
+# @name createInstance
+@clusterId = {{createCluster.response.body.id}}
+
+POST {{baseUrl}}/instances/
+Content-Type: {{contentType}}
+
+{
+    "name":"local-mysql-01",
+    "host":"127.0.0.1",
+    "port":3306,
+    "db_type":"mysql",
+    "department":{{deptId}},
+    "cluster":{{clusterId}},
+    "username":"db1",
+    "password":"db123456"
+}
+
+###
+
+### 4. 探测 TCP 端口是否可达
+@instanceId = {{createInstance.response.body.id}}
+
+POST {{baseUrl}}/instances/{{instanceId}}/probe/
+Content-Type: {{contentType}}
+
+{
+    "timeout":2.0
+}
+
+###
+
+### 5. 测试误删（尝试删除还有集群的部门）
+DELETE {{baseUrl}}/departments/{{deptId}}/
