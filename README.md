@@ -23,3 +23,9 @@
 ### 后台
 username: admin
 password: admin123
+
+### 
+生成标准 32 字节 Fernet 密钥，把输出复制粘贴到 .env 的 CREDENTIAL_ENCRYPTION_KEY= 后面
+```shell
+uv run python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+```

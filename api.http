@@ -66,3 +66,13 @@ Content-Type: {{contentType}}
 
 ### 5. 测试误删（尝试删除还有集群的部门）
 DELETE {{baseUrl}}/departments/{{deptId}}/
+
+###
+
+### 6. 审计日志
+GET {{baseUrl}}/rotation-logs/
+
+###
+
+### 7. 统计结果
+GET {{baseUrl}}/daily-stats/

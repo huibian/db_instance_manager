@@ -13,6 +13,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 import os
 from pathlib import Path
 
+from celery.schedules import crontab
 from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -189,5 +190,27 @@ LOGGING = {
     "root": {
         "handlers": ["console"],
         "level": "INFO",
+    },
+}
+
+# CELERY SETTINGS
+CELERY_BROKER_URL = os.getenv("CELERY_BROKEN_URL", "redis://127.0.0.1:6379/0")
+CELERY_RESULT_BACKEND = os.getenv("CELERY_RESULT_BACKEND", "redis://127.0.0.1:6379/1")
+CELERY_TIMEZONE = TIME_ZONE
+CELERY_ENABLE_UTC = False
+CELERY_ACCEPT_CONTENT = ["json"]
+CELERY_TASK_SERIALIZER = "json"
+CELERY_RESULT_SERIALIZER = "json"
+CELERY_TASK_TRACK_STARTED = True
+
+CELEYR_BEAT_SCHEDULE = {
+    "rotate-insatnce-passwords-every-12h": {
+        "task": "apps.cmdb.tasks.rotate_all_instance_passwords",
+        # 每 12 小时整点执行一次（00:00、12:00）
+        "schedule": crontab(minute=0, hour="*/12"),
+    },
+    "collect-daily-instance-stats-at-midnight": {
+        "task": "apps.cmdb.tasks.collect_daily_instance_stats_task",
+        "schedule": crontab(minute=0, hour=0),
     },
 }
