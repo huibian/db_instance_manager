@@ -29,6 +29,8 @@ uv run python -c "from cryptography.fernet import Fernet; print(Fernet.generate_
 docker compose up -d
 
 uv sync
+
+uv run python manage.py migrate
 ```
 
 ## 启动

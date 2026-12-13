@@ -108,7 +108,7 @@ class DatabaseInstanceSerializer(serializers.ModelSerializer):
     def update(self, instance: DatabaseInstance, validated_data: dict) -> DatabaseInstance:
         raw_password = validated_data.pop("password", None)
         if raw_password is not None:
-            validated_data["passwrod_encryped"] = encrypt_text(raw_password)
+            validated_data["password_encrypted"] = encrypt_text(raw_password)
             validated_data["password_updated_at"] = timezone.now()
         return super().update(instance, validated_data)
 
